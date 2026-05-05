@@ -1,0 +1,185 @@
+# =========================================================
+
+# Environment variables / secrets
+# =========================================================
+.env
+.env.*
+
+# =========================================================
+# Python
+# =========================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.python-version
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+llama_gpu/
+*.venv/
+
+# Build / packaging
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.dmypy.json
+dmypy.json
+coverage.xml
+
+# Type check / lint
+.pytype/
+
+# =========================================================
+# Jupyter / Notebook
+# =========================================================
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+.local/share/jupyter/runtime/
+
+# =========================================================
+# AI / ML / RAG generated data
+# =========================================================
+models/
+model/
+checkpoints/
+checkpoint/
+weights/
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+*.gguf
+*.ggml
+
+# HuggingFace / Torch cache
+.cache/huggingface/
+.cache/torch/
+huggingface/
+hf_cache/
+torch_cache/
+
+# Vector databases / embeddings / indexes
+vectorstore/
+vectorstores/
+faiss_index/
+faiss_indexes/
+chroma/
+chroma_db/
+chromadb/
+qdrant_storage/
+weaviate_data/
+milvus_data/
+neo4j/data/
+neo4j/logs/
+neo4j/import/
+neo4j/plugins/
+*.index
+*.faiss
+*.pkl
+*.pickle
+
+
+artifacts/
+runs/
+mlruns/
+wandb/
+logs/
+*.log
+
+# =========================================================
+# Data files
+# =========================================================
+e
+*.sqlite3
+*.db
+*.duckdb
+
+# =========================================================
+# Node / frontend, if project has frontend
+# =========================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+.next/
+.nuxt/
+.svelte-kit/
+dist/
+build/
+out/
+coverage/data/raw/
+
+# =========================================================
+# OS files
+# =========================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# =========================================================
+# IDE / Editor
+# =========================================================
+.vscode/
+.idea/
+*.code-workspace
+
+# Keep useful VS Code settings if you want
+!.vscode/extensions.json
+!.vscode/settings.example.json
+
+# =========================================================
+# Windows / PowerShell
+# =========================================================
+*.lnk
+*.tmp
+*.temp
+*.swp
+*.swo
+
+
+# =========================================================
+# Misc
+# =========================================================
+tmp/
+temp/
+.cache/

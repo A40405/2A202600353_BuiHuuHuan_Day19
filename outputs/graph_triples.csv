@@ -1,0 +1,90 @@
+subject,relation,object,source_text,confidence
+OpenAI,FOUNDED_BY,Sam Altman,"OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.",0.82
+OpenAI,FOUNDED_BY,Greg Brockman,"OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.",0.82
+OpenAI,FOUNDED_BY,Ilya Sutskever,"OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.",0.82
+OpenAI,FOUNDED_BY,John Schulman,"OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.",0.82
+OpenAI,FOUNDED_BY,Wojciech Zaremba,"OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.",0.82
+OpenAI,FOUNDED_IN,2015,"OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.",0.82
+OpenAI,DEVELOPED,ChatGPT,"OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.",0.82
+Sam Altman,CEO_OF,OpenAI,Sam Altman is CEO of OpenAI. OpenAI is headquartered in San Francisco and works with enterprise partners on AI systems.,0.82
+OpenAI,HEADQUARTERED_IN,San Francisco,Sam Altman is CEO of OpenAI. OpenAI is headquartered in San Francisco and works with enterprise partners on AI systems.,0.82
+Microsoft,INVESTED_IN,OpenAI,Microsoft invested in OpenAI in 2019 and expanded the investment in 2023. Microsoft integrated OpenAI models into Azure AI services and Microsoft Copilot.,0.82
+Microsoft,PARTNERED_WITH,OpenAI,Microsoft invested in OpenAI in 2019 and expanded the investment in 2023. Microsoft integrated OpenAI models into Azure AI services and Microsoft Copilot.,0.82
+Microsoft Copilot,USES,OpenAI,Microsoft invested in OpenAI in 2019 and expanded the investment in 2023. Microsoft integrated OpenAI models into Azure AI services and Microsoft Copilot.,0.82
+GitHub,ACQUIRED_BY,Microsoft,GitHub was acquired by Microsoft in 2018. GitHub provides code hosting for developers and partnered with OpenAI to create GitHub Copilot.,0.82
+Microsoft,OWNS,GitHub,GitHub was acquired by Microsoft in 2018. GitHub provides code hosting for developers and partnered with OpenAI to create GitHub Copilot.,0.82
+GitHub,ACQUIRED_IN,2018,GitHub was acquired by Microsoft in 2018. GitHub provides code hosting for developers and partnered with OpenAI to create GitHub Copilot.,0.82
+GitHub,PARTNERED_WITH,OpenAI,GitHub was acquired by Microsoft in 2018. GitHub provides code hosting for developers and partnered with OpenAI to create GitHub Copilot.,0.82
+OpenAI,PARTNERED_WITH,GitHub,GitHub was acquired by Microsoft in 2018. GitHub provides code hosting for developers and partnered with OpenAI to create GitHub Copilot.,0.82
+LinkedIn,ACQUIRED_BY,Microsoft,LinkedIn was acquired by Microsoft in 2016. LinkedIn provides professional networking and is owned by Microsoft.,0.82
+Microsoft,OWNS,LinkedIn,LinkedIn was acquired by Microsoft in 2016. LinkedIn provides professional networking and is owned by Microsoft.,0.82
+LinkedIn,ACQUIRED_IN,2016,LinkedIn was acquired by Microsoft in 2016. LinkedIn provides professional networking and is owned by Microsoft.,0.82
+Satya Nadella,CEO_OF,Microsoft,Satya Nadella is CEO of Microsoft. Microsoft is headquartered in Redmond and competes with Google and Amazon in cloud computing.,0.82
+Microsoft,COMPETES_WITH,Google,Satya Nadella is CEO of Microsoft. Microsoft is headquartered in Redmond and competes with Google and Amazon in cloud computing.,0.82
+Google,COMPETES_WITH,Microsoft,Satya Nadella is CEO of Microsoft. Microsoft is headquartered in Redmond and competes with Google and Amazon in cloud computing.,0.82
+Microsoft,HEADQUARTERED_IN,Google,Satya Nadella is CEO of Microsoft. Microsoft is headquartered in Redmond and competes with Google and Amazon in cloud computing.,0.82
+Google,FOUNDED_BY,Larry Page,Google was founded by Larry Page and Sergey Brin in 1998. Google developed Android and is headquartered in Mountain View.,0.82
+Google,FOUNDED_BY,Sergey Brin,Google was founded by Larry Page and Sergey Brin in 1998. Google developed Android and is headquartered in Mountain View.,0.82
+Google,FOUNDED_IN,1998,Google was founded by Larry Page and Sergey Brin in 1998. Google developed Android and is headquartered in Mountain View.,0.82
+Google,DEVELOPED,Android,Google was founded by Larry Page and Sergey Brin in 1998. Google developed Android and is headquartered in Mountain View.,0.82
+Google,HEADQUARTERED_IN,Mountain View,Google was founded by Larry Page and Sergey Brin in 1998. Google developed Android and is headquartered in Mountain View.,0.82
+YouTube,ACQUIRED_BY,Google,YouTube was acquired by Google in 2006. YouTube is owned by Google and provides video sharing for creators.,0.82
+Google,OWNS,YouTube,YouTube was acquired by Google in 2006. YouTube is owned by Google and provides video sharing for creators.,0.82
+YouTube,ACQUIRED_IN,2006,YouTube was acquired by Google in 2006. YouTube is owned by Google and provides video sharing for creators.,0.82
+DeepMind,ACQUIRED_BY,Google,DeepMind was acquired by Google in 2014. DeepMind developed AlphaGo and AlphaFold and is owned by Google.,0.82
+Google,OWNS,DeepMind,DeepMind was acquired by Google in 2014. DeepMind developed AlphaGo and AlphaFold and is owned by Google.,0.82
+DeepMind,ACQUIRED_IN,2014,DeepMind was acquired by Google in 2014. DeepMind developed AlphaGo and AlphaFold and is owned by Google.,0.82
+DeepMind,DEVELOPED,AlphaGo,DeepMind was acquired by Google in 2014. DeepMind developed AlphaGo and AlphaFold and is owned by Google.,0.82
+Google,OWNS,AlphaFold,DeepMind was acquired by Google in 2014. DeepMind developed AlphaGo and AlphaFold and is owned by Google.,0.82
+Demis Hassabis,CEO_OF,DeepMind,Demis Hassabis is CEO of DeepMind. DeepMind research is used in Google Cloud AI products.,0.82
+Apple,FOUNDED_BY,Steve Jobs,"Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in 1976. Apple developed the iPhone and Mac product lines.",0.82
+Apple,FOUNDED_BY,Steve Wozniak,"Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in 1976. Apple developed the iPhone and Mac product lines.",0.82
+Apple,FOUNDED_BY,Ronald Wayne,"Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in 1976. Apple developed the iPhone and Mac product lines.",0.82
+Apple,FOUNDED_IN,1976,"Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in 1976. Apple developed the iPhone and Mac product lines.",0.82
+Apple,PARTNERED_WITH,OpenAI,Apple partnered with OpenAI to integrate ChatGPT features into Apple Intelligence. Apple is headquartered in Cupertino and competes with Google in mobile operating systems.,0.82
+OpenAI,PARTNERED_WITH,Apple,Apple partnered with OpenAI to integrate ChatGPT features into Apple Intelligence. Apple is headquartered in Cupertino and competes with Google in mobile operating systems.,0.82
+Cupertino,COMPETES_WITH,Google,Apple partnered with OpenAI to integrate ChatGPT features into Apple Intelligence. Apple is headquartered in Cupertino and competes with Google in mobile operating systems.,0.82
+Google,COMPETES_WITH,Cupertino,Apple partnered with OpenAI to integrate ChatGPT features into Apple Intelligence. Apple is headquartered in Cupertino and competes with Google in mobile operating systems.,0.82
+Apple,HEADQUARTERED_IN,Cupertino,Apple partnered with OpenAI to integrate ChatGPT features into Apple Intelligence. Apple is headquartered in Cupertino and competes with Google in mobile operating systems.,0.82
+Meta,FOUNDED_BY,Mark Zuckerberg,Meta was founded by Mark Zuckerberg in 2004. Mark Zuckerberg is CEO of Meta.,0.82
+Meta,FOUNDED_IN,2004,Meta was founded by Mark Zuckerberg in 2004. Mark Zuckerberg is CEO of Meta.,0.82
+Mark Zuckerberg,CEO_OF,Meta,Meta was founded by Mark Zuckerberg in 2004. Mark Zuckerberg is CEO of Meta.,0.82
+Meta,OWNS,Facebook,"Meta owns Facebook, Instagram, and WhatsApp. Instagram and WhatsApp are both owned by Meta.",0.82
+Meta,OWNS,Instagram,"Meta owns Facebook, Instagram, and WhatsApp. Instagram and WhatsApp are both owned by Meta.",0.82
+Meta,OWNS,WhatsApp,"Meta owns Facebook, Instagram, and WhatsApp. Instagram and WhatsApp are both owned by Meta.",0.82
+Instagram,ACQUIRED_BY,Meta,Instagram was acquired by Meta in 2012. WhatsApp was acquired by Meta in 2014.,0.82
+Instagram,ACQUIRED_IN,2012,Instagram was acquired by Meta in 2012. WhatsApp was acquired by Meta in 2014.,0.82
+WhatsApp,ACQUIRED_BY,Meta,Instagram was acquired by Meta in 2012. WhatsApp was acquired by Meta in 2014.,0.82
+WhatsApp,ACQUIRED_IN,2014,Instagram was acquired by Meta in 2012. WhatsApp was acquired by Meta in 2014.,0.82
+Amazon,FOUNDED_BY,Jeff Bezos,"Amazon was founded by Jeff Bezos in 1994. Amazon developed AWS for cloud computing, and Andy Jassy is CEO of Amazon.",0.82
+Amazon,FOUNDED_IN,1994,"Amazon was founded by Jeff Bezos in 1994. Amazon developed AWS for cloud computing, and Andy Jassy is CEO of Amazon.",0.82
+Amazon,DEVELOPED,AWS,"Amazon was founded by Jeff Bezos in 1994. Amazon developed AWS for cloud computing, and Andy Jassy is CEO of Amazon.",0.82
+Andy Jassy,CEO_OF,Amazon,"Amazon was founded by Jeff Bezos in 1994. Amazon developed AWS for cloud computing, and Andy Jassy is CEO of Amazon.",0.82
+Amazon,INVESTED_IN,Anthropic,Amazon invested in Anthropic in 2023. Anthropic uses AWS as a major cloud partner for AI model training.,0.82
+Anthropic,FOUNDED_BY,Dario Amodei,Anthropic was founded by Dario Amodei and Daniela Amodei in 2021. Anthropic developed Claude as an AI assistant family.,0.82
+Anthropic,FOUNDED_BY,Daniela Amodei,Anthropic was founded by Dario Amodei and Daniela Amodei in 2021. Anthropic developed Claude as an AI assistant family.,0.82
+Anthropic,FOUNDED_IN,2021,Anthropic was founded by Dario Amodei and Daniela Amodei in 2021. Anthropic developed Claude as an AI assistant family.,0.82
+Anthropic,DEVELOPED,Claude,Anthropic was founded by Dario Amodei and Daniela Amodei in 2021. Anthropic developed Claude as an AI assistant family.,0.82
+Nvidia,FOUNDED_BY,Jensen Huang,"Nvidia was founded by Jensen Huang, Chris Malachowsky, and Curtis Priem in 1993. Jensen Huang is CEO of Nvidia, and Nvidia developed CUDA for GPU computing.",0.82
+Nvidia,FOUNDED_BY,Chris Malachowsky,"Nvidia was founded by Jensen Huang, Chris Malachowsky, and Curtis Priem in 1993. Jensen Huang is CEO of Nvidia, and Nvidia developed CUDA for GPU computing.",0.82
+Nvidia,FOUNDED_BY,Curtis Priem,"Nvidia was founded by Jensen Huang, Chris Malachowsky, and Curtis Priem in 1993. Jensen Huang is CEO of Nvidia, and Nvidia developed CUDA for GPU computing.",0.82
+Nvidia,FOUNDED_IN,1993,"Nvidia was founded by Jensen Huang, Chris Malachowsky, and Curtis Priem in 1993. Jensen Huang is CEO of Nvidia, and Nvidia developed CUDA for GPU computing.",0.82
+Nvidia,DEVELOPED,CUDA,"Nvidia was founded by Jensen Huang, Chris Malachowsky, and Curtis Priem in 1993. Jensen Huang is CEO of Nvidia, and Nvidia developed CUDA for GPU computing.",0.82
+Nvidia,PARTNERED_WITH,Microsoft,"Nvidia partnered with Microsoft to provide GPU infrastructure for Azure AI. Nvidia GPUs are used by OpenAI, Anthropic, and many AI labs.",0.82
+Microsoft,PARTNERED_WITH,Nvidia,"Nvidia partnered with Microsoft to provide GPU infrastructure for Azure AI. Nvidia GPUs are used by OpenAI, Anthropic, and many AI labs.",0.82
+Tesla,FOUNDED_BY,Martin Eberhard,Tesla was founded by Martin Eberhard and Marc Tarpenning in 2003. Elon Musk later became CEO of Tesla.,0.82
+Tesla,FOUNDED_BY,Marc Tarpenning,Tesla was founded by Martin Eberhard and Marc Tarpenning in 2003. Elon Musk later became CEO of Tesla.,0.82
+Tesla,FOUNDED_IN,2003,Tesla was founded by Martin Eberhard and Marc Tarpenning in 2003. Elon Musk later became CEO of Tesla.,0.82
+Tesla,DEVELOPED,Autopilot,Tesla developed Autopilot for driver assistance. Tesla competes with Apple and Google in vehicle software and AI systems.,0.82
+Tesla,COMPETES_WITH,Google,Tesla developed Autopilot for driver assistance. Tesla competes with Apple and Google in vehicle software and AI systems.,0.82
+Google,COMPETES_WITH,Tesla,Tesla developed Autopilot for driver assistance. Tesla competes with Apple and Google in vehicle software and AI systems.,0.82
+SpaceX,FOUNDED_BY,Elon Musk,"SpaceX was founded by Elon Musk in 2002. SpaceX developed Starlink for satellite internet, and Elon Musk is CEO of SpaceX.",0.82
+SpaceX,FOUNDED_IN,2002,"SpaceX was founded by Elon Musk in 2002. SpaceX developed Starlink for satellite internet, and Elon Musk is CEO of SpaceX.",0.82
+SpaceX,DEVELOPED,Starlink,"SpaceX was founded by Elon Musk in 2002. SpaceX developed Starlink for satellite internet, and Elon Musk is CEO of SpaceX.",0.82
+Elon Musk,CEO_OF,SpaceX,"SpaceX was founded by Elon Musk in 2002. SpaceX developed Starlink for satellite internet, and Elon Musk is CEO of SpaceX.",0.82
+OpenAI,FOUNDED_BY,Elon Musk,"Elon Musk co-founded OpenAI and founded SpaceX. Elon Musk is CEO of Tesla and SpaceX, connecting OpenAI, Tesla, and SpaceX through founder and leadership relations.",0.82
+SpaceX,FOUNDED_BY,OpenAI,"Elon Musk co-founded OpenAI and founded SpaceX. Elon Musk is CEO of Tesla and SpaceX, connecting OpenAI, Tesla, and SpaceX through founder and leadership relations.",0.82
+Elon Musk,CEO_OF,Tesla,"Elon Musk co-founded OpenAI and founded SpaceX. Elon Musk is CEO of Tesla and SpaceX, connecting OpenAI, Tesla, and SpaceX through founder and leadership relations.",0.82
+DeepMind,COMPETES_WITH,Microsoft,Google Cloud AI uses DeepMind research and competes with Microsoft Azure AI. YouTube and DeepMind are both owned by Google.,0.82
+Microsoft,COMPETES_WITH,DeepMind,Google Cloud AI uses DeepMind research and competes with Microsoft Azure AI. YouTube and DeepMind are both owned by Google.,0.82
+OpenAI,DEVELOPED,Apple,Apple Intelligence integrates ChatGPT while Apple owns the iPhone ecosystem. OpenAI provides AI features used by Apple devices.,0.65

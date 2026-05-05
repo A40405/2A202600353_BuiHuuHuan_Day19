@@ -1,0 +1,10 @@
+networkx
+matplotlib
+pandas
+python-dotenv
+openai
+scikit-learn
+numpy
+neo4j
+sentence-transformers
+faiss-cpu; platform_system != "Windows"

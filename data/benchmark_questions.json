@@ -1,0 +1,22 @@
+[
+  {"id": 1, "question": "How is Microsoft connected to GitHub?", "expected_answer_keywords": ["Microsoft", "GitHub", "acquired"], "type": "single-hop"},
+  {"id": 2, "question": "Which company owns YouTube and DeepMind?", "expected_answer_keywords": ["Google", "YouTube", "DeepMind"], "type": "multi-hop"},
+  {"id": 3, "question": "What connects Amazon to Anthropic?", "expected_answer_keywords": ["Amazon", "Anthropic", "invested"], "type": "single-hop"},
+  {"id": 4, "question": "Which founder connects OpenAI to SpaceX and Tesla?", "expected_answer_keywords": ["Elon Musk", "OpenAI", "SpaceX", "Tesla"], "type": "multi-hop"},
+  {"id": 5, "question": "What company owns Instagram and WhatsApp?", "expected_answer_keywords": ["Meta", "Instagram", "WhatsApp"], "type": "multi-hop"},
+  {"id": 6, "question": "Which company acquired LinkedIn and GitHub?", "expected_answer_keywords": ["Microsoft", "LinkedIn", "GitHub"], "type": "multi-hop"},
+  {"id": 7, "question": "How are GitHub Copilot and OpenAI connected?", "expected_answer_keywords": ["GitHub Copilot", "OpenAI", "GitHub"], "type": "multi-hop"},
+  {"id": 8, "question": "Who founded Google?", "expected_answer_keywords": ["Larry Page", "Sergey Brin", "Google"], "type": "single-hop"},
+  {"id": 9, "question": "Who is CEO of Microsoft?", "expected_answer_keywords": ["Satya Nadella", "Microsoft"], "type": "single-hop"},
+  {"id": 10, "question": "Which company developed AlphaGo and who owns that company?", "expected_answer_keywords": ["DeepMind", "AlphaGo", "Google"], "type": "multi-hop"},
+  {"id": 11, "question": "Compare Google and Meta by naming two platforms each owns.", "expected_answer_keywords": ["Google", "YouTube", "DeepMind", "Meta", "Instagram", "WhatsApp"], "type": "comparison"},
+  {"id": 12, "question": "How does Apple connect to OpenAI?", "expected_answer_keywords": ["Apple", "OpenAI", "ChatGPT"], "type": "multi-hop"},
+  {"id": 13, "question": "Which company founded by Jensen Huang developed CUDA?", "expected_answer_keywords": ["Nvidia", "Jensen Huang", "CUDA"], "type": "single-hop"},
+  {"id": 14, "question": "Which companies are connected through Azure AI and OpenAI models?", "expected_answer_keywords": ["Microsoft", "OpenAI", "Azure AI"], "type": "ambiguous"},
+  {"id": 15, "question": "Which company invested in OpenAI and owns GitHub?", "expected_answer_keywords": ["Microsoft", "OpenAI", "GitHub"], "type": "multi-hop"},
+  {"id": 16, "question": "Which cloud platform connects Amazon and Anthropic?", "expected_answer_keywords": ["AWS", "Amazon", "Anthropic"], "type": "multi-hop"},
+  {"id": 17, "question": "Who founded Anthropic and what did Anthropic develop?", "expected_answer_keywords": ["Dario Amodei", "Daniela Amodei", "Anthropic", "Claude"], "type": "single-hop"},
+  {"id": 18, "question": "Compare Microsoft and Amazon by their AI investments.", "expected_answer_keywords": ["Microsoft", "OpenAI", "Amazon", "Anthropic"], "type": "comparison"},
+  {"id": 19, "question": "Which companies are linked by Nvidia GPU infrastructure for Azure AI?", "expected_answer_keywords": ["Nvidia", "Microsoft", "Azure AI"], "type": "comparison"},
+  {"id": 20, "question": "Which founder links OpenAI with Tesla leadership?", "expected_answer_keywords": ["Elon Musk", "OpenAI", "Tesla"], "type": "multi-hop"}
+]

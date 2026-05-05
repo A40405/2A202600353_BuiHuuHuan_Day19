@@ -1,0 +1,73 @@
+Note: The primary corpus for this project is data/tech_company_corpus.jsonl. This TXT file is kept as a plain-text export for the original lab requirement and script compatibility.
+
+OpenAI was founded by Sam Altman, Greg Brockman, Ilya Sutskever, John Schulman, and Wojciech Zaremba in 2015. OpenAI developed ChatGPT and GPT-4 for conversational AI.
+
+Microsoft invested in OpenAI in 2019 and expanded the investment in 2023. Microsoft integrated OpenAI models into Azure AI services and Microsoft Copilot.
+
+Microsoft acquired GitHub in 2018. GitHub provides code hosting for developers and partnered with OpenAI to create GitHub Copilot.
+
+Microsoft acquired LinkedIn in 2016. LinkedIn provides professional networking and is owned by Microsoft.
+
+Microsoft is headquartered in Redmond. Microsoft competes with Google and Amazon in cloud computing.
+
+Google was founded by Larry Page and Sergey Brin in 1998. Google created Android and owns many internet platforms.
+
+Google is headquartered in Mountain View. Google competes with Microsoft in cloud AI and productivity software.
+
+Google acquired YouTube in 2006. YouTube is owned by Google and provides video sharing for creators.
+
+Google acquired DeepMind in 2014. DeepMind created AlphaGo and is owned by Google.
+
+DeepMind is led by Demis Hassabis. Demis Hassabis is CEO of DeepMind.
+
+DeepMind created AlphaFold for protein structure prediction. Google integrated DeepMind research into Google Cloud AI products.
+
+Apple was founded by Steve Jobs, Steve Wozniak, and Ronald Wayne in 1976. Apple created the iPhone and Mac product lines.
+
+Apple is headquartered in Cupertino. Apple competes with Google in mobile operating systems.
+
+Apple partnered with OpenAI to integrate ChatGPT features into Apple Intelligence. Apple also designs its own chips for iPhone and Mac devices.
+
+Meta was founded by Mark Zuckerberg in 2004. Meta owns Facebook, Instagram, and WhatsApp.
+
+Meta acquired Instagram in 2012. Instagram provides photo and video sharing and is owned by Meta.
+
+Meta acquired WhatsApp in 2014. WhatsApp provides messaging and is owned by Meta.
+
+Amazon was founded by Jeff Bezos in 1994. Amazon created AWS for cloud computing.
+
+Amazon invested in Anthropic in 2023. Anthropic uses AWS as a major cloud partner for AI model training.
+
+Anthropic was founded by Dario Amodei and Daniela Amodei in 2021. Anthropic created Claude as an AI assistant family.
+
+Nvidia was founded by Jensen Huang, Chris Malachowsky, and Curtis Priem in 1993. Nvidia created CUDA for GPU computing.
+
+Nvidia partnered with Microsoft to provide GPU infrastructure for Azure AI. Nvidia GPUs are used by OpenAI, Anthropic, and many AI labs.
+
+Tesla was founded by Martin Eberhard and Marc Tarpenning in 2003. Elon Musk later became CEO of Tesla.
+
+Tesla created Autopilot for driver assistance. Tesla uses Nvidia GPUs in some historical vehicle computing platforms.
+
+SpaceX was founded by Elon Musk in 2002. SpaceX created Starlink for satellite internet.
+
+Elon Musk co-founded OpenAI and founded SpaceX. Elon Musk is CEO of Tesla and SpaceX.
+
+Sam Altman is CEO of OpenAI. Sam Altman previously led Y Combinator before focusing on OpenAI.
+
+Sundar Pichai is CEO of Google. Satya Nadella is CEO of Microsoft.
+
+Tim Cook is CEO of Apple. Mark Zuckerberg is CEO of Meta.
+
+Jensen Huang is CEO of Nvidia. Andy Jassy is CEO of Amazon.
+
+GitHub Copilot uses OpenAI models and is integrated with GitHub developer workflows. Microsoft owns GitHub and invests in OpenAI.
+
+Azure AI hosts OpenAI models for enterprise customers. Microsoft Copilot uses OpenAI models across Office, Windows, and developer tools.
+
+Google Cloud AI uses DeepMind research and competes with Microsoft Azure AI. YouTube and DeepMind are both owned by Google.
+
+AWS provides cloud infrastructure for Anthropic. Amazon and Anthropic partnered on AI chips and cloud services.
+
+Instagram and WhatsApp are both owned by Meta. Meta uses AI models across Facebook, Instagram, and WhatsApp.
+
+Apple Intelligence integrates ChatGPT while Apple owns the iPhone ecosystem. OpenAI provides AI features used by Apple devices.

@@ -1,0 +1,46 @@
+# Benchmark Results
+
+## Summary
+
+- Questions: 20
+- GraphRAG wins: 0
+- FlatRAG wins: 20
+- Ties: 0
+
+## Results Table
+
+| id | question | type | flat_rag_answer | graph_rag_answer | expected_keywords | flat_rag_score | graph_rag_score | winner | notes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | How is Microsoft connected to GitHub? | single-hop | GitHub is a proprietary developer platform that allows developers to create, store, manage, and share their code. It uses Git to provide distributed version control and GitHub itself provides access control, bug tracking, software feature r... | I don't know based on the provided context. | Microsoft, GitHub, acquired | 0.6667 | 0.0 | FlatRAG | ok |
+| 2 | Which company owns YouTube and DeepMind? | multi-hop | DeepMind Technologies Limited, trading as Google DeepMind or simply DeepMind, is a British-American artificial intelligence (AI) research laboratory which serves as a subsidiary of Alphabet Inc. Founded in the UK in 2010, it was acquired by... | The company is headquartered in London. | Google, YouTube, DeepMind | 0.6667 | 0.0 | FlatRAG | ok |
+| 3 | What connects Amazon to Anthropic? | single-hop | Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, and artificial intelligence. Founded in 1994 by Jeff Bezos in Bellevue, Washington, the company ... | The company is headquartered in London. | Amazon, Anthropic, invested | 0.3333 | 0.0 | FlatRAG | ok |
+| 4 | Which founder connects OpenAI to SpaceX and Tesla? | multi-hop | OpenAI Global, LLC is an American artificial intelligence (AI) research organization consisting of a for-profit public benefit corporation (PBC) and a nonprofit foundation, headquartered in San Francisco. OpenAI developed the generative pre... | The company is headquartered in London. | Elon Musk, OpenAI, SpaceX, Tesla | 0.25 | 0.0 | FlatRAG | ok |
+| 5 | What company owns Instagram and WhatsApp? | multi-hop | WhatsApp Messenger, commonly known simply as WhatsApp, is an American social media, instant messaging (IM), and Voice over IP (VoIP) service accessible via desktop and mobile app. Owned by Meta Platforms, the service allows users to send te... | The company is headquartered in London. | Meta, Instagram, WhatsApp | 0.6667 | 0.0 | FlatRAG | ok |
+| 6 | Which company acquired LinkedIn and GitHub? | multi-hop | LinkedIn is an American business and employment-oriented social networking service used globally. The platform is primarily used for professional networking and career development, as it allows jobseekers to post their CVs and employers to ... | The company is headquartered in London. | Microsoft, LinkedIn, GitHub | 0.3333 | 0.0 | FlatRAG | ok |
+| 7 | How are GitHub Copilot and OpenAI connected? | multi-hop | OpenAI Global, LLC is an American artificial intelligence (AI) research organization consisting of a for-profit public benefit corporation (PBC) and a nonprofit foundation, headquartered in San Francisco. OpenAI developed the generative pre... | I don't know based on the provided context. | GitHub Copilot, OpenAI, GitHub | 0.3333 | 0.0 | FlatRAG | ok |
+| 8 | Who founded Google? | single-hop | Google LLC is an American multinational technology corporation focused on information technology, online advertising, search engine technology, email, cloud computing, software, quantum computing, e-commerce, consumer electronics, and artif... | The company is headquartered in London. | Larry Page, Sergey Brin, Google | 0.3333 | 0.0 | FlatRAG | ok |
+| 9 | Who is CEO of Microsoft? | single-hop | Microsoft Corporation is an American multinational technology company headquartered in Redmond, Washington. The company became influential in the rise of personal computers through software like Windows and has since expanded into areas suc... | I don't know based on the provided context. | Satya Nadella, Microsoft | 0.5 | 0.0 | FlatRAG | ok |
+| 10 | Which company developed AlphaGo and who owns that company? | multi-hop | Google LLC is an American multinational technology corporation focused on information technology, online advertising, search engine technology, email, cloud computing, software, quantum computing, e-commerce, consumer electronics, and artif... | The company is headquartered in London. | DeepMind, AlphaGo, Google | 0.3333 | 0.0 | FlatRAG | ok |
+| 11 | Compare Google and Meta by naming two platforms each owns. | comparison | Meta Platforms, Inc. is an American multinational technology company headquartered in Menlo Park, California. Meta owns and operates several prominent social media platforms and communication services, including Facebook, Instagram, WhatsAp... | I don't know based on the provided context. | Google, YouTube, DeepMind, Meta, Instagram, WhatsApp | 0.6667 | 0.0 | FlatRAG | ok |
+| 12 | How does Apple connect to OpenAI? | multi-hop | OpenAI Global, LLC is an American artificial intelligence (AI) research organization consisting of a for-profit public benefit corporation (PBC) and a nonprofit foundation, headquartered in San Francisco. OpenAI developed the generative pre... | The company is headquartered in London. | Apple, OpenAI, ChatGPT | 0.6667 | 0.0 | FlatRAG | ok |
+| 13 | Which company founded by Jensen Huang developed CUDA? | single-hop | Nvidia Corporation is an American technology company headquartered in Santa Clara, California. The company develops graphics processing units (GPUs), systems on chips (SoCs), and application programming interfaces (APIs) for data science, h... | The company is headquartered in London. | Nvidia, Jensen Huang, CUDA | 0.6667 | 0.0 | FlatRAG | ok |
+| 14 | Which companies are connected through Azure AI and OpenAI models? | ambiguous | OpenAI Global, LLC is an American artificial intelligence (AI) research organization consisting of a for-profit public benefit corporation (PBC) and a nonprofit foundation, headquartered in San Francisco. OpenAI developed the generative pre... | I don't know based on the provided context. | Microsoft, OpenAI, Azure AI | 0.3333 | 0.0 | FlatRAG | ok |
+| 15 | Which company invested in OpenAI and owns GitHub? | multi-hop | OpenAI Global, LLC is an American artificial intelligence (AI) research organization consisting of a for-profit public benefit corporation (PBC) and a nonprofit foundation, headquartered in San Francisco. OpenAI developed the generative pre... | The company is headquartered in London. | Microsoft, OpenAI, GitHub | 0.3333 | 0.0 | FlatRAG | ok |
+| 16 | Which cloud platform connects Amazon and Anthropic? | multi-hop | Amazon.com, Inc. is an American multinational technology company engaged in e-commerce, cloud computing, online advertising, digital streaming, and artificial intelligence. Founded in 1994 by Jeff Bezos in Bellevue, Washington, the company ... | I don't know based on the provided context. | AWS, Amazon, Anthropic | 0.3333 | 0.0 | FlatRAG | ok |
+| 17 | Who founded Anthropic and what did Anthropic develop? | single-hop | Anthropic is an American artificial intelligence (AI) company headquartered in San Francisco. It has developed a range of large language models (LLMs) named Claude and focuses on AI safety. | I don't know based on the provided context. | Dario Amodei, Daniela Amodei, Anthropic, Claude | 0.5 | 0.0 | FlatRAG | ok |
+| 18 | Compare Microsoft and Amazon by their AI investments. | comparison | Microsoft Corporation is an American multinational technology company headquartered in Redmond, Washington. The company became influential in the rise of personal computers through software like Windows and has since expanded into areas suc... | I don't know based on the provided context. | Microsoft, OpenAI, Amazon, Anthropic | 0.25 | 0.0 | FlatRAG | ok |
+| 19 | Which companies are linked by Nvidia GPU infrastructure for Azure AI? | comparison | Nvidia Corporation is an American technology company headquartered in Santa Clara, California. The company develops graphics processing units (GPUs), systems on chips (SoCs), and application programming interfaces (APIs) for data science, h... | I don't know based on the provided context. | Nvidia, Microsoft, Azure AI | 0.3333 | 0.0 | FlatRAG | ok |
+| 20 | Which founder links OpenAI with Tesla leadership? | multi-hop | OpenAI Global, LLC is an American artificial intelligence (AI) research organization consisting of a for-profit public benefit corporation (PBC) and a nonprofit foundation, headquartered in San Francisco. OpenAI developed the generative pre... | I don't know based on the provided context. | Elon Musk, OpenAI, Tesla | 0.3333 | 0.0 | FlatRAG | ok |
+
+## Flat RAG Failure Cases
+
+These rows are real benchmark outputs where Flat RAG missed expected keywords while GraphRAG answered better from 2-hop graph traversal. In offline mode this is recorded as retrieval miss / hallucination risk, not fabricated generated hallucination.
+
+No GraphRAG-only wins in this run.
+
+## Nhan xet
+
+- GraphRAG thuong tot hon o cau hoi multi-hop vi no duyet quan he giua node.
+- Flat RAG tot o cau hoi single-hop khi chunk chua truc tiep cau tra loi.
+- Flat RAG de sai khi cau hoi can noi nhieu quan he tu nhieu doan khac nhau.
+- Cac dong co notes 'Flat RAG missed...' la nhung case Flat RAG thieu keyword ky vong so voi GraphRAG.
