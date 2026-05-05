@@ -85,7 +85,13 @@ def generate_cost_report(stats: dict, output_path: str) -> None:
         ("Benchmark time seconds", f"{stats.get('benchmark_time_seconds', 0):.4f}"),
         ("Average Flat RAG query seconds", f"{stats.get('avg_flat_query_time_seconds', 0):.4f}"),
         ("Average GraphRAG query seconds", f"{stats.get('avg_graph_query_time_seconds', 0):.4f}"),
-        ("Token usage", stats.get("token_usage", "N/A")),
+        ("Graph construction token usage", stats.get("graph_construction_token_usage", "N/A")),
+        ("Chat prompt tokens", stats.get("prompt_tokens", "N/A")),
+        ("Chat completion tokens", stats.get("completion_tokens", "N/A")),
+        ("Total token usage", stats.get("token_usage", "N/A")),
+        ("GitHub input price per 1M tokens", stats.get("github_input_price_per_1m", "N/A")),
+        ("GitHub output price per 1M tokens", stats.get("github_output_price_per_1m", "N/A")),
+        ("Estimated GitHub Models cost USD", stats.get("estimated_github_cost_usd", "N/A")),
         ("Cost note", stats.get("cost_note", "LLM disabled, rule-based fallback used")),
     ]
     lines = ["# Cost Report", "", "| Metric | Value |", "|---|---:|"]

@@ -37,12 +37,6 @@ def create_backend(name: str) -> GraphBackend:
 
 def corpus_input_path(corpus_arg: str = "auto") -> str:
     """Resolve a corpus argument to a real file path."""
-
-    if corpus_arg == "web":
-        web_path = config.DATA_DIR / "web_tech_company_corpus.jsonl"
-        return str(web_path if web_path.exists() else config.CORPUS_JSONL_PATH)
-    if corpus_arg not in {"auto", "default"}:
-        return corpus_arg
     return str(config.CORPUS_JSONL_PATH if config.CORPUS_JSONL_PATH.exists() else config.CORPUS_PATH)
 
 
@@ -69,8 +63,7 @@ def main() -> None:
     start = time.perf_counter()
     corpus_path = corpus_input_path(args.corpus)
     paragraphs = load_corpus(corpus_path)
-    llm_client = LLMClient()
-    triples = TripleExtractor(llm_client=llm_client).extract(paragraphs)
+    triples = TripleExtractor().extract(paragraphs)
     save_triples_csv(triples, str(config.TRIPLES_CSV_PATH))
 
     backend = create_backend(args.backend)
@@ -80,6 +73,7 @@ def main() -> None:
     elif args.backend == "noderag":
         backend.visualize(str(config.GRAPH_NETWORKX_PATH))
 
+    llm_client = LLMClient() if config.USE_LLM_ANSWER else None
     graph_rag = GraphRAG(backend, llm_client)
     node_count = getattr(backend, "number_of_nodes", "N/A")
     edge_count = getattr(backend, "number_of_edges", "N/A")

@@ -32,12 +32,6 @@ def create_backend(name: str) -> GraphBackend:
 
 def corpus_input_path(corpus_arg: str = "auto") -> str:
     """Resolve a corpus argument to a real file path."""
-
-    if corpus_arg == "web":
-        web_path = config.DATA_DIR / "web_tech_company_corpus.jsonl"
-        return str(web_path if web_path.exists() else config.CORPUS_JSONL_PATH)
-    if corpus_arg not in {"auto", "default"}:
-        return corpus_arg
     return str(config.CORPUS_JSONL_PATH if config.CORPUS_JSONL_PATH.exists() else config.CORPUS_PATH)
 
 
@@ -54,8 +48,8 @@ def main() -> None:
     corpus_path = corpus_input_path(args.corpus)
     paragraphs = load_corpus(corpus_path)
     questions = load_benchmark(str(config.BENCHMARK_PATH))
-    llm_client = LLMClient()
-    triples = TripleExtractor(llm_client=llm_client).extract(paragraphs)
+    extraction_client = LLMClient() if config.USE_LLM_EXTRACTION else None
+    triples = TripleExtractor(llm_client=extraction_client).extract(paragraphs)
     save_triples_csv(triples, str(config.TRIPLES_CSV_PATH))
 
     backend = create_backend(args.backend)
@@ -63,6 +57,7 @@ def main() -> None:
     if args.backend in {"networkx", "noderag"}:
         backend.visualize(str(config.GRAPH_NETWORKX_PATH))
 
+    llm_client = extraction_client or (LLMClient() if config.USE_LLM_ANSWER else None)
     flat_rag = FlatRAG(paragraphs, llm_client)
     graph_rag = GraphRAG(backend, llm_client)
     indexing_time = time.perf_counter() - indexing_start
@@ -86,14 +81,22 @@ def main() -> None:
             "benchmark_time_seconds": benchmark_time,
             "avg_flat_query_time_seconds": query_stats["avg_flat_query_time_seconds"],
             "avg_graph_query_time_seconds": query_stats["avg_graph_query_time_seconds"],
+            "graph_construction_token_usage": 0 if not config.USE_LLM_EXTRACTION else "included in token usage",
             "retrieval_mode": flat_rag.retrieval_mode,
             "vector_store_backend": flat_rag.vector_store_backend,
             "embedding_model": flat_rag.embedding_model_name,
             "embedding_dimension": flat_rag.embedding_dimension,
-            "token_usage": llm_client.token_usage if (config.USE_LLM_EXTRACTION or config.USE_LLM_ANSWER) else "N/A",
+            "prompt_tokens": llm_client.prompt_tokens if llm_client else "N/A",
+            "completion_tokens": llm_client.completion_tokens if llm_client else "N/A",
+            "token_usage": llm_client.token_usage if llm_client and (config.USE_LLM_EXTRACTION or config.USE_LLM_ANSWER) else "N/A",
+            "github_input_price_per_1m": f"${config.GITHUB_INPUT_PRICE_PER_1M:.2f}",
+            "github_output_price_per_1m": f"${config.GITHUB_OUTPUT_PRICE_PER_1M:.2f}",
+            "estimated_github_cost_usd": f"${llm_client.estimated_cost_usd:.6f}" if llm_client else "N/A",
             "cost_note": (
-                "OpenAI enabled by USE_LLM_EXTRACTION/USE_LLM_ANSWER"
-                if (config.USE_LLM_EXTRACTION or config.USE_LLM_ANSWER)
+                "Estimated with GitHub Models usage returned by the API; failed 429/fallback requests are not counted, and actual billed amount can be lower if free quota applies"
+                if config.USE_LLM_ANSWER and not config.USE_LLM_EXTRACTION and not config.USE_OPENAI_EMBEDDINGS
+                else "LLM API enabled for configured extraction/answer/embedding steps"
+                if (config.USE_LLM_EXTRACTION or config.USE_LLM_ANSWER or config.USE_OPENAI_EMBEDDINGS)
                 else "LLM disabled, rule-based fallback used"
             ),
         },

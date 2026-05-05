@@ -20,7 +20,10 @@ class FlatRAG:
         """Build a local embedding index, falling back to TF-IDF when needed."""
 
         self.documents = documents
-        self.llm_client = llm_client or LLMClient()
+        needs_openai_embeddings = (
+            config.RETRIEVAL_BACKEND in {"openai", "openai_embeddings"} and config.USE_OPENAI_EMBEDDINGS
+        )
+        self.llm_client = llm_client or (LLMClient() if config.USE_LLM_ANSWER or needs_openai_embeddings else None)
         self.vectorizer: TfidfVectorizer | None = None
         self.matrix = None
         self.embedding_model = None
@@ -80,7 +83,7 @@ class FlatRAG:
     def _build_openai_embedding_index(self) -> bool:
         """Build a ChromaDB index using real OpenAI embeddings."""
 
-        if not self.llm_client.available:
+        if not (self.llm_client and self.llm_client.available):
             print("[WARNING] OPENAI_API_KEY is not available for OpenAI embeddings.")
             return False
         embeddings = self.llm_client.embed_texts(self.documents)
@@ -137,6 +140,8 @@ class FlatRAG:
         """Return top-k most similar chunks."""
 
         if self.retrieval_mode in {"chroma_openai_embeddings", "openai_embeddings_numpy"}:
+            if not self.llm_client:
+                return []
             query_embeddings = self.llm_client.embed_texts([question])
             if not query_embeddings:
                 return []
@@ -179,7 +184,7 @@ class FlatRAG:
 
         chunks = self.retrieve(question)
         context = "\n".join(chunks)
-        if config.USE_LLM_ANSWER and self.llm_client.available:
+        if config.USE_LLM_ANSWER and self.llm_client and self.llm_client.available:
             answer = self.llm_client.answer(question, context)
         else:
             answer = chunks[0] if chunks else "I don't know based on the provided context."

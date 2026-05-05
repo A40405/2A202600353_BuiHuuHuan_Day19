@@ -25,15 +25,45 @@ COST_REPORT_PATH = OUTPUT_DIR / "cost_report.md"
 
 load_dotenv(ROOT_DIR / ".env")
 
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "").strip()
-OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4.1-mini")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
-USE_LLM_EXTRACTION = os.getenv("USE_LLM_EXTRACTION", "false").lower() == "true"
-USE_LLM_ANSWER = os.getenv("USE_LLM_ANSWER", "false").lower() == "true"
-USE_OPENAI_EMBEDDINGS = os.getenv("USE_OPENAI_EMBEDDINGS", "false").lower() == "true"
-RETRIEVAL_BACKEND = os.getenv("RETRIEVAL_BACKEND", "auto").lower()
-VECTOR_STORE_BACKEND = os.getenv("VECTOR_STORE_BACKEND", "auto").lower()
-LOCAL_EMBEDDING_MODEL = os.getenv("LOCAL_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+
+def _env(name: str, default: str = "") -> str:
+    """Read an environment value while ignoring template placeholders."""
+
+    value = os.getenv(name, default).strip()
+    if value.lower().startswith("your_") or value.lower() in {"changeme", "none", "null"}:
+        return ""
+    return value
+
+
+def _env_bool(name: str, default: str = "false") -> bool:
+    """Read a conventional boolean environment variable."""
+
+    return _env(name, default).lower() in {"1", "true", "yes", "on"}
+
+
+def _env_float(name: str, default: str) -> float:
+    """Read a numeric environment variable with a safe fallback."""
+
+    try:
+        return float(_env(name, default))
+    except ValueError:
+        return float(default)
+
+
+OPENAI_API_KEY = _env("OPENAI_API_KEY")
+OPENAI_MODEL = _env("OPENAI_MODEL", "gpt-4o-mini") or "gpt-4o-mini"
+GITHUB_API_KEY = _env("GITHUB_API_KEY")
+GITHUB_MODELS_BASE_URL = _env("GITHUB_MODELS_BASE_URL", "https://models.inference.ai.azure.com") or "https://models.inference.ai.azure.com"
+LLM_PROVIDER = _env("LLM_PROVIDER", "auto").lower() or "auto"
+GITHUB_INPUT_PRICE_PER_1M = _env_float("GITHUB_INPUT_PRICE_PER_1M", "0.15")
+GITHUB_OUTPUT_PRICE_PER_1M = _env_float("GITHUB_OUTPUT_PRICE_PER_1M", "0.60")
+EMBEDDING_MODEL = _env("EMBEDDING_MODEL", "text-embedding-3-small") or "text-embedding-3-small"
+USE_LLM_EXTRACTION = _env_bool("USE_LLM_EXTRACTION")
+USE_LLM_ANSWER = _env_bool("USE_LLM_ANSWER")
+USE_OPENAI_EMBEDDINGS = _env_bool("USE_OPENAI_EMBEDDINGS")
+RETRIEVAL_BACKEND = _env("RETRIEVAL_BACKEND", "auto").lower() or "auto"
+VECTOR_STORE_BACKEND = _env("VECTOR_STORE_BACKEND", "auto").lower() or "auto"
+LOCAL_EMBEDDING_MODEL = _env("LOCAL_EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2") or "sentence-transformers/all-MiniLM-L6-v2"
 
 STUDENT_ID = os.getenv("STUDENT_ID", "2A202600353")
 STUDENT_NAME = os.getenv("STUDENT_NAME", "Bùi Hữu Huấn")

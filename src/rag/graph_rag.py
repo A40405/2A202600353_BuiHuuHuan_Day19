@@ -16,7 +16,7 @@ class GraphRAG:
         """Initialize with a graph backend and optional LLM client."""
 
         self.backend = backend
-        self.llm_client = llm_client or LLMClient()
+        self.llm_client = llm_client or (LLMClient() if config.USE_LLM_ANSWER else None)
 
     def _candidate_entities(self) -> list[str]:
         """Return backend node names when the backend exposes a NetworkX graph."""
@@ -58,6 +58,14 @@ class GraphRAG:
         """Build a deterministic extractive answer from scored graph facts."""
 
         if not facts:
+            return "I don't know based on the provided context."
+        question_lower = question.lower()
+        required_relations: set[str] = set()
+        if "invest" in question_lower:
+            required_relations.add("INVESTED_IN")
+        if "found" in question_lower:
+            required_relations.update({"FOUNDED_BY", "FOUNDED_IN", "FOUNDED_ON"})
+        if required_relations and not any(str(fact.get("relation", "")).upper() in required_relations for fact in facts):
             return "I don't know based on the provided context."
         tokens = {token.strip("?,.").lower() for token in question.split() if len(token) > 2}
         entity_names = {entity.lower() for entity in self.extract_query_entities(question)}
@@ -102,7 +110,7 @@ class GraphRAG:
         context = textualize_facts(facts, include_source=True)
         answer = (
             self.llm_client.answer(question, context)
-            if config.USE_LLM_ANSWER and self.llm_client.available
+            if config.USE_LLM_ANSWER and self.llm_client and self.llm_client.available
             else self._offline_answer(question, facts)
         )
         return {

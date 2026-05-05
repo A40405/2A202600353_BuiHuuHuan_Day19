@@ -87,8 +87,8 @@ def crawl(output_jsonl: Path, output_txt: Path) -> list[dict]:
 def main() -> None:
     """Run the web corpus crawler."""
 
-    output_jsonl = config.DATA_DIR / "web_tech_company_corpus.jsonl"
-    output_txt = config.DATA_DIR / "web_tech_company_corpus.txt"
+    output_jsonl = config.DATA_DIR / "tech_company_corpus.jsonl"
+    output_txt = config.DATA_DIR / "tech_company_corpus.txt"
     records = crawl(output_jsonl, output_txt)
     print(f"Wrote {len(records)} records to {output_jsonl}")
     print(f"Wrote plain-text export to {output_txt}")

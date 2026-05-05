@@ -22,6 +22,10 @@ KNOWN_ENTITIES = [
     "Jensen Huang", "Chris Malachowsky", "Curtis Priem", "Martin Eberhard",
     "Marc Tarpenning", "Cupertino", "Mountain View", "Seattle", "Menlo Park",
     "San Francisco", "Austin", "Santa Clara",
+    "Alphabet Inc", "Google DeepMind", "Chad Hurley", "Jawed Karim", "Steve Chen",
+    "PayPal", "Reid Hoffman", "Eric Ly", "Sequoia Capital", "Messenger", "Threads",
+    "Manus", "NASA", "United States Armed Forces", "Redmond", "San Bruno",
+    "Bellevue", "London",
 ]
 
 
@@ -46,14 +50,22 @@ def _split_list(value: str) -> list[str]:
     return [_known_or_clean(part) for part in value.split(",") if _clean(part) and _clean(part).lower() != "others"]
 
 
+def _primary_entity(text: str) -> str:
+    """Return the earliest known entity mentioned in a paragraph."""
+
+    matches = [(text.lower().find(entity.lower()), entity) for entity in KNOWN_ENTITIES if entity.lower() in text.lower()]
+    matches = [(position, entity) for position, entity in matches if position >= 0]
+    return min(matches, default=(-1, ""), key=lambda item: item[0])[1]
+
+
 class TripleExtractor:
     """Extract subject-relation-object triples with LLM or rule fallback."""
 
     def __init__(self, llm_client: LLMClient | None = None, use_llm: bool | None = None) -> None:
         """Configure extraction mode."""
 
-        self.llm_client = llm_client or LLMClient()
         self.use_llm = config.USE_LLM_EXTRACTION if use_llm is None else use_llm
+        self.llm_client = llm_client or (LLMClient() if self.use_llm else None)
 
     def _triple(self, subject: str, relation: str, obj: str, source_text: str, confidence: float = 0.82) -> dict:
         """Create one normalized triple object."""
@@ -76,7 +88,7 @@ class TripleExtractor:
     def _extract_with_llm(self, text: str) -> list[dict]:
         """Use OpenAI extraction and normalize output, returning [] on failure."""
 
-        if not (self.use_llm and self.llm_client.available):
+        if not (self.use_llm and self.llm_client and self.llm_client.available):
             return []
         prompt = (
             "Extract knowledge graph triples from the text. Return only JSON array. "
@@ -91,9 +103,7 @@ class TripleExtractor:
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0,
             )
-            usage = getattr(response, "usage", None)
-            if usage and getattr(usage, "total_tokens", None):
-                self.llm_client.token_usage += int(usage.total_tokens)
+            self.llm_client.record_usage(getattr(response, "usage", None))
             parsed = json.loads(response.choices[0].message.content or "[]")
             triples: list[dict] = []
             for item in parsed if isinstance(parsed, list) else []:
@@ -106,13 +116,42 @@ class TripleExtractor:
                     float(item.get("confidence", 0.9)),
                 )
             return triples
-        except Exception:
+        except Exception as exc:
+            self.llm_client.handle_failure(exc, "LLM triple extraction")
             return []
 
     def _extract_rule_based(self, text: str) -> list[dict]:
         """Extract triples from one paragraph using deterministic regex rules."""
 
         triples: list[dict] = []
+        primary = _primary_entity(text)
+
+        if primary:
+            for city in re.findall(r"\bheadquartered in ([A-Z][A-Za-z ]+?)(?:,|\.)", text):
+                self._add(triples, primary, "HEADQUARTERED_IN", city, text, confidence=0.7)
+
+            for year, founders in re.findall(r"Founded in (\d{4})(?: [^,]+)? by (.+?)(?:, the company|, [a-z]|\.|$)", text):
+                for founder in _split_list(founders):
+                    self._add(triples, primary, "FOUNDED_BY", founder, text)
+                self._add(triples, primary, "FOUNDED_IN", year, text)
+
+            for date, founders in re.findall(r"was founded on ([A-Z][a-z]+ \d{1,2}, \d{4}), by (.+?)(?: who|\.|$)", text):
+                for founder in _split_list(founders):
+                    self._add(triples, primary, "FOUNDED_BY", founder, text)
+                self._add(triples, primary, "FOUNDED_ON", date, text)
+
+            for owner in re.findall(r"\bowned by ([A-Z][A-Za-z0-9 .]+?)(?:\.|,|$)", text):
+                self._add(triples, owner, "OWNS", primary, text)
+
+            for owner, year in re.findall(r"\bsubsidiary of ([A-Z][A-Za-z0-9 .]+?)(?: since (\d{4}))?(?:\.|,)", text):
+                self._add(triples, owner, "OWNS", primary, text)
+                if year:
+                    self._add(triples, primary, "ACQUIRED_IN", year, text)
+
+            for buyer, year in re.findall(r"\bwas acquired by ([A-Z][A-Za-z0-9 .]+?) in (\d{4})", text):
+                self._add(triples, primary, "ACQUIRED_BY", buyer, text)
+                self._add(triples, buyer, "OWNS", primary, text)
+                self._add(triples, primary, "ACQUIRED_IN", year, text)
 
         for company, founders, year in re.findall(r"([A-Z][A-Za-z0-9 ]+?) was founded by (.+?) in (\d{4})", text):
             for founder in _split_list(founders):
@@ -153,8 +192,15 @@ class TripleExtractor:
             for target in _split_list(targets):
                 self._add(triples, company, "OWNS", target, text)
 
+        for company, targets in re.findall(r"([A-Z][A-Za-z0-9 ]+?) owns and operates .*? including (.+?)(?:\.|;)", text):
+            for target in _split_list(targets):
+                self._add(triples, company, "OWNS", target, text)
+
         for target, company in re.findall(r"([A-Z][A-Za-z0-9 ]+?) is owned by ([A-Z][A-Za-z0-9 ]+)", text):
             self._add(triples, company, "OWNS", target, text)
+
+        for child, parent in re.findall(r"([A-Z][A-Za-z]+)'s parent company ([A-Z][A-Za-z0-9 .]+?) has", text):
+            self._add(triples, parent, "OWNS", child, text)
 
         for person, company in re.findall(r"([A-Z][A-Za-z ]+?) is CEO of ([A-Z][A-Za-z0-9 ]+?)(?:\.| and|$)", text):
             self._add(triples, person, "CEO_OF", company, text)
